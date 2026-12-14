@@ -1,0 +1,81 @@
+<!-- Save as index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Buddy Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth-container">
+    <div class="card">
+      <h2>Campus Buddy - Login</h2>
+      <input type="text" id="loginUsername" placeholder="Username">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p>Don't have an account? <a href="#" onclick="toggleAuth()">Register</a></p>
+    </div>
+
+    <div class="card" id="registerContainer" style="display:none;">
+      <h2>Campus Buddy - Register</h2>
+      <input type="text" id="registerUsername" placeholder="Username">
+      <input type="password" id="registerPassword" placeholder="Password">
+      <button onclick="register()">Register</button>
+      <p>Already have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+    </div>
+  </div>
+
+  <div id="dashboard" style="display:none;">
+    <header>
+      <h1>Campus Buddy</h1>
+      <button onclick="logout()" style="float:right; margin-top:-40px; margin-right:20px;">Logout</button>
+    </header>
+
+    <nav>
+      <ul>
+        <li onclick="showModule('module1')">📅 Timetable</li>
+        <li onclick="showModule('module2')">📚 Notes</li>
+        <li onclick="showModule('module3')">🎉 Events</li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="module1" class="module active">
+        <h2>Timetable & Assignments</h2>
+        <div class="card">
+          <h3>Add Assignment</h3>
+          <input type="text" id="assignmentTitle" placeholder="Assignment Title">
+          <input type="datetime-local" id="assignmentDate">
+          <button onclick="addAssignment()">Set Reminder</button>
+          <div id="assignmentsList"></div>
+        </div>
+      </section>
+
+      <section id="module2" class="module">
+        <h2>Notes Sharing</h2>
+        <div class="card">
+          <h3>Upload Notes</h3>
+          <input type="file" id="noteFile">
+          <input type="text" id="noteSubject" placeholder="Subject">
+          <button onclick="uploadNote()">Upload</button>
+          <div id="notesList"></div>
+        </div>
+      </section>
+
+      <section id="module3" class="module">
+        <h2>Events & Study Groups</h2>
+        <div class="card">
+          <h3>Create/Join Event</h3>
+          <input type="text" id="eventTitle" placeholder="Event Title">
+          <input type="date" id="eventDate">
+          <button onclick="addEvent()">Join Event</button>
+          <div id="eventsList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
